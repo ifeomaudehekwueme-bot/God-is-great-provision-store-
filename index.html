@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>God Is Great Provisions</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;color:#203027}
+header{background:#176b45;color:#fff;padding:18px 7%;display:flex;justify-content:space-between;flex-wrap:wrap}
+nav a{color:#fff;margin-left:14px;text-decoration:none;font-weight:700}
+.hero{padding:55px 7%;background:linear-gradient(120deg,#eaf5ec,#fff8e7)}
+section{padding:40px 7%}.wrap{max-width:1100px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.card{border:1px solid #e2e9e2;border-radius:12px;padding:16px}
+.card img{width:100%;height:150px;object-fit:contain}
+.icon{font-size:52px;text-align:center;background:#f4f8f4;padding:22px;border-radius:10px}
+.price{font-weight:700;color:#176b45}
+.notice{background:#fff8e7;border-left:4px solid #f2bd45;padding:14px;margin-top:20px}
+footer{background:#123e2b;color:#fff;text-align:center;padding:20px}
+.wa{display:inline-block;background:#25D366;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700}
+</style></head><body>
+<header><strong>God Is Great Provisions</strong>
+<nav><a href="#products">Products</a><a href="#carton">Carton Prices</a><a href="#contact">Contact</a></nav></header>
+
+<section class="hero"><div class="wrap">
+<h1>Everyday essentials, all in one place.</h1>
+<p>Your neighbourhood provisions store in Shendam.</p></div></section>
+
+<section id="products"><div class="wrap"><h2>Our Products</h2><div id="list"></div></div></section>
+
+<section id="carton"><div class="wrap"><h2>Carton Price List</h2>
+<div class="grid" id="cartonList"></div>
+<div class="notice"><strong>Total for all 17 carton items: ₦477,700</strong></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Contact</h2>
+<p><strong>God Is Great Provisions</strong><br>Shendam, Plateau State</p>
+<p>Email: <a href="mailto:ifeomaudehekwueme@gmail.com">ifeomaudehekwueme@gmail.com</a></p>
+<p>WhatsApp: <a href="https://wa.me/2347065648578">0706 564 8578</a></p>
+<a class="wa" href="https://wa.me/2347065648578?text=Hello%20God%20Is%20Great%20Provisions,%20I%20want%20to%20order" target="_blank">Chat on WhatsApp</a>
+</div></section>
+<footer>© God Is Great Provisions</footer>
+
+<script>
+const img={
+spag:"https://mysasun.com/cdn/shop/files/Mysasun-Golde-Penny-Pasta_49988e71-5e4c-4c60-89ec-fd1da48a3da6-129099.png?v=1740435746&width=480",
+mac:"https://www.mykiakia.com/assets/images/backend/product/featured/672a2ff51f1731730818037.png",
+sugar:"https://www.supermart.ng/cdn/shop/files/spcgsu819_d073f7a5-0e13-4529-b31f-8c7978684a57.jpg?v=1772183121&width=460",
+eva:"https://africanfashion.market/wp-content/uploads/2024/09/1725078092399.jpg",
+vivaD:"https://www-konga-com-res.cloudinary.com/f_auto%2Cfl_lossy%2Cdpr_auto%2Cq_auto/media/catalog/product/H/K/206219_1709544693.jpg",
+wave:"https://www.supermart.ng/cdn/shop/files/spxvl2216_ad3ed00c-2c09-46d6-a623-de56834efa24.jpg?v=1738306021",
+milo:"https://www.surulerefoods.com/cdn/shop/files/1722685361401499.jpg?v=1756450658&width=1445",
+peak:"https://www.buy247.ng/images/products/20250129461_700.jpg",
+oil:"https://global.ariseplay.com/amg/www.thisdaylive.com/uploads/brand-product2.png"
+};
+const products=[
+["1. Noodles, Pasta & Spaghetti","Supreme Noodles","Small","₦250","🍜"],
+["1. Noodles, Pasta & Spaghetti","Supreme Noodles","Big","₦400","🍜"],
+["1. Noodles, Pasta & Spaghetti","Golden Penny Spaghetti","","₦1,100",img.spag],
+["1. Noodles, Pasta & Spaghetti","Whole Wheat Spaghetti","","₦400","🍝"],
+["1. Noodles, Pasta & Spaghetti","Mai Kwabo Spaghetti","","₦800","🍝"],
+["1. Noodles, Pasta & Spaghetti","Macaroni","","₦1,100",img.mac],
+["1. Noodles, Pasta & Spaghetti","Crown Twist","","Carton ₦13,000","🍝"],
+["2. Biscuits, Sweets & Snacks","Fab Biscuits","","₦500","🍪"],
+["2. Biscuits, Sweets & Snacks","Munchkins Biscuits","Small","₦200","🍪"],
+["2. Biscuits, Sweets & Snacks","Munchkins Biscuits","Big","₦500","🍪"],
+["2. Biscuits, Sweets & Snacks","Shortbread Biscuits","","₦400","🍪"],
+["2. Biscuits, Sweets & Snacks","Cabin Biscuits","","₦1,000","🍪"],
+["2. Biscuits, Sweets & Snacks","Sweets","Various","Price varies","🍬"],
+["2. Biscuits, Sweets & Snacks","Chewing Gum","","₦1,000","🍬"],
+["2. Biscuits, Sweets & Snacks","Brazil Wool","","₦300","🧶"],
+["3. Seasoning & Cooking Items","Magista Seasoning","Packet","₦1,600","🧂"],
+["3. Seasoning & Cooking Items","Terra Maggi","Packet","₦1,600","🧂"],
+["3. Seasoning & Cooking Items","Golden Terra Maggi","Packet","₦1,600","🧂"],
+["3. Seasoning & Cooking Items","Laziz Maggi","Packet","₦1,400","🧂"],
+["3. Seasoning & Cooking Items","Golden Terra Groundnut Oil","","Please confirm",img.oil],
+["3. Seasoning & Cooking Items","Groundnut Oil","Carton","₦62,000",img.oil],
+["3. Seasoning & Cooking Items","Sugar","Carton","₦77,000",img.sugar],
+["3. Seasoning & Cooking Items","Tomato Paste","Big Tin","₦1,200","🍅"],
+["3. Seasoning & Cooking Items","Tomato Paste","Small","₦700","🍅"],
+["3. Seasoning & Cooking Items","Sardines","","₦1,000","🐟"],
+["4. Soap & Bathing Products","Eva Soap","","₦700",img.eva],
+["4. Soap & Bathing Products","Siri Soap","","₦700","🧼"],
+["4. Soap & Bathing Products","Fresh Glow Soap","","₦700","🧼"],
+["4. Soap & Bathing Products","Dettol Soap","Big","₦2,000","🧼"],
+["4. Soap & Bathing Products","Dettol Soap","Medium","₦1,500","🧼"],
+["4. Soap & Bathing Products","Dettol Soap","Smallest","₦700","🧼"],
+["4. Soap & Bathing Products","Pura Soap","Big","₦800","🧼"],
+["4. Soap & Bathing Products","Pura Soap","Small","₦500","🧼"],
+["4. Soap & Bathing Products","Family Care Soap","Big","₦800","🧼"],
+["4. Soap & Bathing Products","Viva Soap","","₦700","🧼"],
+["4. Soap & Bathing Products","Asda Soap","","₦300","🧼"],
+["4. Soap & Bathing Products","Asda Bar Soap","","₦1,001","🧼"],
+["4. Soap & Bathing Products","Mamuda Soap","","₦500","🧼"],
+["4. Soap & Bathing Products","Dudu Osun Soap","Carton","₦36,000","🧼"],
+["5. Detergents","Viva Detergent","Big","₦2,000",img.vivaD],
+["5. Detergents","Viva Detergent","Medium","₦1,000",img.vivaD],
+["5. Detergents","Viva Detergent","Small","₦500",img.vivaD],
+["5. Detergents","The Wave / De Wave","Small","₦500",img.wave],
+["5. Detergents","The Wave / De Wave","Big","₦2,000",img.wave],
+["5. Detergents","Clean Detergent","Small","₦500","🫧"],
+["5. Detergents","Clean Detergent","Biggest","₦2,000","🫧"],
+["6. Toothpaste & Batteries","Oral-B Toothpaste","Big","₦1,800","🪥"],
+["6. Toothpaste & Batteries","Oral-B Toothpaste","Small","₦800","🪥"],
+["6. Toothpaste & Batteries","Extreme Toothpaste","Big","₦1,000","🪥"],
+["6. Toothpaste & Batteries","Extreme Toothpaste","Small","₦300","🪥"],
+["6. Toothpaste & Batteries","Toothbrush","","₦300","🪥"],
+["6. Toothpaste & Batteries","Tiger Battery","","₦200 / ₦400","🔋"],
+["7. Milk & Chocolate Drinks","Milo","Sachet","₦200",img.milo],
+["7. Milk & Chocolate Drinks","Peak Milk","Sachet","₦200",img.peak],
+["7. Milk & Chocolate Drinks","Bonvita","Sachet","₦200","☕"],
+["7. Milk & Chocolate Drinks","Cadbury 3-in-1","Smaller","₦200","☕"],
+["7. Milk & Chocolate Drinks","Cadbury 3-in-1","Larger","₦350","☕"],
+["7. Milk & Chocolate Drinks","Cremella / Kremela Milk","","₦100","🥛"],
+["8. Petroleum Jelly & Hair Cream","Fresia Petroleum Jelly","Big","₦3,000","🧴"],
+["8. Petroleum Jelly & Hair Cream","Fresia Petroleum Jelly","Medium","₦1,500","🧴"],
+["8. Petroleum Jelly & Hair Cream","Fresia Petroleum Jelly","Smallest","₦700","🧴"],
+["8. Petroleum Jelly & Hair Cream","Blue Seal","Small","₦800","🧴"],
+["8. Petroleum Jelly & Hair Cream","Blue Seal","Biggest","₦3,000","🧴"]
+];
+let cats=[...new Set(products.map(p=>p[0]))];
+document.getElementById("list").innerHTML=cats.map(c=>
+`<h3>${c}</h3><div class="grid">`+
+products.filter(p=>p[0]==c).map(p=>
+`<div class="card">${p[4].startsWith("http")?`<img src="${p[4]}" alt="${p[1]}">`:`<div class="icon">${p[4]}</div>`}<h4>${p[1]}</h4><p>${p[2]}</p><p class="price">${p[3]}</p></div>`).join("")+
+`</div>`).join("");
+const carton=[["Golden Penny Spaghetti",3,57300],["Golden Penny Macaroni",1,19100],["Crown Twist",1,13000],["Milo",1,34000],["Peak Milk",1,33000],["Kremela",1,16500],["Eva Soap",1,28500],["Viva Soap",1,14500],["Dudu Osun Soap",1,36000],["Siri Soap",1,28500],["Viva Detergent Big",1,13000],["Viva Detergent Medium",1,10500],["Viva Detergent Small",1,10500],["De Wave Big",1,13500],["De Wave Medium",1,10800],["Groundnut Oil",1,62000],["Sugar",1,77000]];
+document.getElementById("cartonList").innerHTML=carton.map(p=>
+`<div class="card"><h4>${p[0]}</h4><p>Quantity: ${p[1]}</p><p class="price">₦${p[2].toLocaleString()}</p></div>`).join("");
+</script></body></html>
